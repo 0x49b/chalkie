@@ -46,7 +46,7 @@ The Chalkie app for iPhone and Android keeps everything in sync:
 
 Chalkie runs on small ESP32 boards with a colour display, either a LOLIN D32 Pro with a
 1.69" or 1.8" screen and six buttons, or a Waveshare ESP32-S3 with a 1.91" AMOLED touch
-screen. Custom boards and 3D-printed cases are in the works.
+screen.
 
 ## Status
 
