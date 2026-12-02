@@ -1,5 +1,5 @@
 # Publishes the web flasher (private repo 0x49b/chalkie-flasher) to this
-# repo's GitHub Pages, together with a copy of this repo's firmware releases:
+# repo's GitHub Pages at /install, together with a copy of this repo's firmware releases:
 # GitHub's release downloads send no CORS header, so the page can't fetch them.
 #
 # Runs when a release is published (the firmware workflows publish with
@@ -45,9 +45,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           FIRMWARE_REPO: ${{ github.repository }}
         run: |
-          mkdir site
-          cp -r flasher/index.html flasher/assets site/
-          flasher/scripts/fetch-firmware.sh site/firmware
+          mkdir -p site/install
+          cp -r flasher/index.html flasher/assets site/install/
+          flasher/scripts/fetch-firmware.sh site/install/firmware
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
