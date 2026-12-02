@@ -44,9 +44,9 @@ The Chalkie app for iPhone and Android keeps everything in sync:
 
 ## The hardware
 
-Chalkie runs on small ESP32 boards with a colour display, either a LOLIN D32 Pro with a
-1.69" or 1.8" screen and six buttons, or a Waveshare ESP32-S3 with a 1.91" AMOLED touch
-screen.
+Chalkie runs on small ESP32 boards with a colour display: a LOLIN D32 Pro with a 1.69"
+or 1.8" screen and six buttons, a Waveshare ESP32-S3 with a 1.91" AMOLED touch screen, or
+an M5Stack Core2.
 
 ## Status
 
@@ -57,4 +57,4 @@ Chalkie is a personal project.
 This repository is where Chalkie's firmware is published. The companion app checks
 [Releases](https://github.com/0x49b/chalkie/releases) for updates and installs them for you, so there is nothing to
 download by hand. Each release contains a firmware image per device
-(`firmware-d32pro.bin`, `firmware-amoled.bin`) and a `manifest.json` with checksums.
+(`firmware-d32pro.bin`, `firmware-amoled.bin`, `firmware-m5core2.bin`) and a `manifest.json` with checksums.
