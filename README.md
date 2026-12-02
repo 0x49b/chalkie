@@ -50,8 +50,7 @@ screen. Custom boards and 3D-printed cases are in the works.
 
 ## Status
 
-Chalkie is a personal project in active development. Things change quickly, and there is
-no kit or shop yet. A website is coming.
+Chalkie is a personal project.
 
 ## Firmware releases
 
