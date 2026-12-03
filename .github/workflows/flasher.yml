@@ -48,7 +48,7 @@ jobs:
           mkdir -p site/install
           cp -r flasher/index.html flasher/assets site/install/
           flasher/scripts/fetch-firmware.sh site/install/firmware
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
