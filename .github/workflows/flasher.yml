@@ -1,5 +1,5 @@
 # Publishes the web flasher (private repo 0x49b/chalkie-flasher) to this
-# repo's GitHub Pages at /install, together with a copy of this repo's firmware releases:
+# repo's GitHub Pages at /install (and its start page home/index.html at the root), together with a copy of this repo's firmware releases:
 # GitHub's release downloads send no CORS header, so the page can't fetch them.
 #
 # Runs when a release is published (the firmware workflows publish with
@@ -47,9 +47,30 @@ jobs:
         run: |
           mkdir -p site/install
           cp -r flasher/index.html flasher/assets site/install/
+          # the start page at the site root: the QR code of a new Chalkie leads there
+          [ ! -f flasher/home/index.html ] || cp flasher/home/index.html site/index.html
           flasher/scripts/fetch-firmware.sh site/install/firmware
+          # the check below looks for this stamp on the live page
+          echo "$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT" > site/install/build.txt
       - uses: actions/upload-pages-artifact@v5
         with:
           path: site
       - id: deploy
         uses: actions/deploy-pages@v5
+      # deploy-pages has reported success while the page kept serving an older
+      # deployment (2026-12-10, four release runs in a row). Fail loudly then.
+      - name: Check the live page
+        env:
+          PAGE_URL: ${{ steps.deploy.outputs.page_url }}
+        run: |
+          want="$GITHUB_RUN_ID.$GITHUB_RUN_ATTEMPT"
+          for i in $(seq 1 30); do
+            got=$(curl -fsS "${PAGE_URL%/}/install/build.txt?x=$want.$i" || true)
+            if [ "$got" = "$want" ]; then
+              echo "live after $i checks: $(jq -r '.[] | select(.latest) | .tag' site/install/firmware/releases.json)" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::error::The page still serves build '${got:-nothing}', not $want: the deployment was not taken over. Run the workflow again."
+          exit 1
