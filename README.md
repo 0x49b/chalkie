@@ -19,7 +19,7 @@ lights up your next problem.
 - **Hatch an egg.** Every Chalkie starts as an egg. A handful of sends and it cracks open.
 - **Meet the crew.** Out comes Crux the ibex, Jug the goat, Smear the gecko or Dyno the
   squirrel. You don't get to choose.
-- **Level up.** Every climb you log gives XP. At level 3 your pet earns its own boulder and
+- **Level up.** Every climb you log gives XP. At level 5 your pet earns its own boulder and
   starts climbing it.
 - **Keep it fed.** Stay away from the wall too long and your pet falls asleep, and
   eventually it's gone. Lay a new egg and start over; your climbing log stays.
